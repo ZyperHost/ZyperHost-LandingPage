@@ -11,6 +11,7 @@ import { AiAssistant } from '@/components/AiAssistant';
 import { Support } from '@/components/Support';
 import { Footer } from '@/components/Footer';
 import { StatusPage } from '@/components/StatusPage';
+import { AuthPage } from '@/components/AuthPage';
 import { UnsubscribeView } from '@/components/StatusSubscribe';
 
 function useHashRoute() {
@@ -33,6 +34,22 @@ function App() {
       <div className="min-h-screen bg-ink-900">
         <Navbar />
         <StatusPage />
+      </div>
+    );
+  }
+
+  if (route === '/login') {
+    return (
+      <div className="min-h-screen bg-ink-900">
+        <AuthPage mode="login" />
+      </div>
+    );
+  }
+
+  if (route === '/register') {
+    return (
+      <div className="min-h-screen bg-ink-900">
+        <AuthPage mode="register" />
       </div>
     );
   }

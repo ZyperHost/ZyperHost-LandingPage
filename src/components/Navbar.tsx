@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Server, Menu, X, ChevronDown } from 'lucide-react';
+import { Server, Menu, X } from 'lucide-react';
 
 const navLinks = [
   { label: 'Servicios', href: '#services' },
@@ -56,14 +56,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <a
-            href="#support"
+            href="#/login"
             className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
           >
             Iniciar sesión
           </a>
-          <a href="#pricing" className="btn-primary">
-            Empezar
-            <ChevronDown className="h-4 w-4 -rotate-90" />
+          <a href="#/register" className="btn-primary">
+            Crear cuenta
           </a>
         </div>
 
@@ -98,11 +97,18 @@ export function Navbar() {
               Estado del sistema
             </a>
             <a
-              href="#pricing"
+              href="#/login"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/5"
+            >
+              Iniciar sesión
+            </a>
+            <a
+              href="#/register"
               onClick={() => setOpen(false)}
               className="btn-primary mt-3 w-full"
             >
-              Empezar ahora
+              Crear cuenta
             </a>
           </div>
         </div>
