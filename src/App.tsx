@@ -7,6 +7,7 @@ import { Pricing } from '@/components/Pricing';
 import { SelfHosted } from '@/components/SelfHosted';
 import { Features } from '@/components/Features';
 import { Testimonials } from '@/components/Testimonials';
+import { AiAssistant } from '@/components/AiAssistant';
 import { Support } from '@/components/Support';
 import { Footer } from '@/components/Footer';
 import { StatusPage } from '@/components/StatusPage';
@@ -52,6 +53,7 @@ function App() {
         <SelfHosted />
         <Features />
         <Testimonials />
+        <AiAssistant />
         <Support />
       </main>
       <Footer />

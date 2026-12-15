@@ -3,12 +3,13 @@
 ## Product intent & audience
 
 - Hosting service website (brand: **ZyperHost**) aimed at potential hosting customers
-- Site section order: features → pricing → self-hosted services → testimonials → support
+- Site section order: features → pricing → self-hosted services → testimonials → **ZyperAI (talk to our AI)** → support
 - Testimonials showcase verified hosting clients to build trust
 - Live system status accessed via Uptime Kuma (redirect to status page)
 - Configuration summary feature (modal) with export/share actions for customers
 - Pricing section has three tabs: "Hosting Web", "Servidores Gaming", "Servicios Presenciales" (on-site technician services)
-- Self-hosted section ("Autoalojamiento — Tus servicios, en tus servidores"): grid of app cards with per-app install pricing; targets customers wanting apps installed on their own servers
+- Self-hosted section ("Autoalojamiento — Tus servicios, en tus servidores"): grid of app cards with per-app install pricing
+- **ZyperAI section**: assistant with green "en línea" indicator, highlights instant 24/7 responses, plan-choice help, and initial technical diagnostics; button "Hablar con la IA ahora" opens `https://ai.zyperhost.com` in a new tab
 
 ## Brand personality & voice
 
@@ -24,7 +25,7 @@
 - Navbar has green "Estado del sistema" status button; footer "Soporte" column links to "Estado del servicio"
 - Configuration modal groups share/export actions together; email flow uses inline email input with validation and Enter-to-submit
 - Presencial pricing tab: billing toggle hidden; "€/servicio" / "€/proyecto" labels; CTAs route to support section
-- Self-hosted app cards are clickable and open a detail modal: install price, estimated install time (e.g., Nextcloud "3 - 4 horas", Pi-hole "1 hora"), prerequisites (RAM, storage, ports, domain) and technical features; modal closes via X, backdrop click, or Escape; includes its own "Contratar instalación" button that shows "Solicitud enviada" confirmation and closes the modal
+- Self-hosted app cards are clickable and open a detail modal: install price, estimated install time, prerequisites (RAM, storage, ports, domain), technical features; closes via X, backdrop, or Escape; modal's own "Contratar instalación" button shows "Solicitud enviada" confirmation and closes the modal
 - Lucide React icons; Tailwind CSS
 
 ## Decisions, constraints & rationale
@@ -34,9 +35,10 @@
 - Status page: immediate redirect to Uptime Kuma status page at `/#/status` (navbar + footer links); Uptime Kuma monitors 15 services in group "Servicios"
 - "Enviar por email" uses a mail-client flow (no email service/API configured); validated input
 - Presencial plans skip the config modal (`handlePlanClick`)
-- Self-hosted install catalog with prices set in one pass (Nextcloud 199 €, OnlyOffice 149 €, Vaultwarden 99 €, Matrix 129 €, Immich 89 €, Pi-hole 79 €, Uptime Kuma 69 €, n8n 119 €, managed database 139 €, plus others); maintenance plan 29 €/mes; multi-app combo via custom-quote link
-- Each app card carries its own prerequisites, technical features, and estimated install time data feeding the detail modal
-- On cards, the "Contratar instalación" button is separate from the card's general click handler so the button does not trigger the modal
+- Self-hosted install catalog with per-app prices (Nextcloud 199 €, OnlyOffice 149 €, Vaultwarden 99 €, Matrix 129 €, Immich 89 €, Pi-hole 79 €, Uptime Kuma 69 €, n8n 119 €, managed database 139 €, plus others); maintenance plan 29 €/mes; multi-app combos via custom-quote link
+- Each app card feeds its own data into the detail modal
+- On cards, "Contratar instalación" button is separate from the card's general click handler so it doesn't open the modal
+- AI assistant link opens in a new tab to keep the main site open
 - Typecheck and build pass
 
 ## Open questions & assumptions
@@ -47,5 +49,5 @@
 - Whether server-side email sending is wanted instead of the mail-client approach
 - Whether status monitoring should eventually be surfaced natively (Uptime Kuma API) instead of redirecting
 - Self-hosted install prices, install-time estimates, and 29 €/mes maintenance plan are provisional placeholders
-- Whether self-hosted installs should flow through the config modal, a quote/booking flow, or support contact (currently direct "Contratar instalación" buttons and modal CTA; exact downstream behavior TBD)
+- Whether self-hosted installs should flow through the config modal, a quote/booking flow, or support contact (currently direct CTAs; downstream behavior TBD)
 - Presencial service CTA flow (vs. real quotes/booking) still undecided
