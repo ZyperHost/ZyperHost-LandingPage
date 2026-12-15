@@ -36,7 +36,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
         return;
       }
       setStatus('success');
-      window.location.hash = '';
+      window.location.hash = '#/dashboard';
       return;
     }
 
@@ -57,7 +57,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
       return;
     }
     setStatus('success');
-    window.location.hash = '';
+    window.location.hash = '#/dashboard';
   };
 
   return (

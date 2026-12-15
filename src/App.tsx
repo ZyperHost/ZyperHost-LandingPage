@@ -12,6 +12,7 @@ import { Support } from '@/components/Support';
 import { Footer } from '@/components/Footer';
 import { StatusPage } from '@/components/StatusPage';
 import { AuthPage } from '@/components/AuthPage';
+import { Dashboard } from '@/components/Dashboard';
 import { UnsubscribeView } from '@/components/StatusSubscribe';
 
 function useHashRoute() {
@@ -50,6 +51,14 @@ function App() {
     return (
       <div className="min-h-screen bg-ink-900">
         <AuthPage mode="register" />
+      </div>
+    );
+  }
+
+  if (route === '/dashboard') {
+    return (
+      <div className="min-h-screen bg-ink-900">
+        <Dashboard />
       </div>
     );
   }
